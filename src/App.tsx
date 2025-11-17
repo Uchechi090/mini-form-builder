@@ -1,35 +1,32 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { Suspense } from "react";
+import { Routes, Route } from "react-router-dom";
 
-function App() {
-  const [count, setCount] = useState(0)
+import Layout from "./app/Layout";
+import { routes } from "./routes";
+import "./App.css";
 
+const App = () => {
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
-}
+    <Routes>
+      <Route path="/" element={<Layout />}>
+        {routes.map((route) => {
+          const Component = (route as any).Component;
+          const childPath = route.index ? undefined : route.path?.replace(/^\//, "")
+          return (
+          <Route
+            key={route.path ?? String(route.index)}
+            index={route.index}
+            path={childPath}
+            element={
+              <Suspense fallback={<div>Loading...</div>}>
+                {Component ? <Component /> : null}
+              </Suspense>
+            }
+          />
+        )})}
+      </Route>
+    </Routes>
+  );
+};
 
-export default App
+export default App;
