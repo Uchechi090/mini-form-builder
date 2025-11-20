@@ -13,25 +13,6 @@ import {
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
 
-const items = [
-  {
-    title: "My Forms",
-    url: "#",
-  },
-  {
-    title: "Analytics",
-    url: "#",
-  },
-  {
-    title: "Knowledge Base",
-    url: "#",
-  },
-  {
-    title: "Help & Support",
-    url: "#",
-  },
-];
-
 export const AppSidebar = () => {
   return (
     <Sidebar>
@@ -43,12 +24,9 @@ export const AppSidebar = () => {
           </SidebarHeader>
           <SidebarGroupContent>
             <SidebarMenu>
-              {routes.map((item) => (
+              {routes.filter(item => !!item.menu?.label).map((item) => (
                 <SidebarMenuItem key={item.menu?.label}>
                   <SidebarMenuButton asChild>
-                    {/* <a href={item.url}>
-                      <span>{item.title}</span>
-                    </a> */}
                     <Link to={item.path ?? '#'}>
                       <span>{item.menu?.label}</span>
                     </Link>
@@ -63,7 +41,7 @@ export const AppSidebar = () => {
             <SidebarMenu>
               <SidebarMenuItem>
                 <SidebarMenuButton asChild>
-                  <a href="#">My Profile</a>
+                  <Link to="/profile">My Profile</Link>
                 </SidebarMenuButton>
                 <SidebarMenuButton className="pl-2 -my-2 cursor-pointer text-2 text-gray-400 font-thin hover:bg-transparent hover:text-white">
                   Logout

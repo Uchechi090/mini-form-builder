@@ -1,16 +1,13 @@
 import { Outlet } from "react-router-dom"
 
-import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar"
+import { SidebarProvider } from "@/components/ui/sidebar"
 import { AppSidebar } from "@/components/app-sidebar"
 
-// const Layout = ({ children }: { children: React.ReactNode }) => {
 const Layout = () => {
   return (
     <SidebarProvider>
       <AppSidebar />
-      <main className="p-0">
-        {/* <SidebarTrigger /> */}
-        {/* {children} */}
+      <main className="p-0 w-full">
         <Outlet />
       </main>
     </SidebarProvider>

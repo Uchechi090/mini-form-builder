@@ -1,12 +1,28 @@
-import { lazy } from "react"
+import { lazy } from "react";
 import type { RouteObject } from "react-router-dom";
 import type { LazyExoticComponent, ComponentType } from "react";
 
-const CreateForms = lazy(() => import(/* webpackChunkName: "CreateForms" */ "@/pages/CreateForms"))
-const MyForms = lazy(() => import(/* webpackChunkName: "MyForms" */ "@/pages/MyForms"))
-const Analytics = lazy(() => import(/* webpackChunkName: "Analytics" */ "@/pages/Analytics"))
-const KnowledgeBase = lazy(() => import(/* webpackChunkName: "KnowledgeBase" */ "@/pages/KnowledgeBase"))
-const HelpAndSupport = lazy(() => import(/* webpackChunkName: "HelpSupport" */ "@/pages/HelpAndSupport"))
+const CreateForms = lazy(
+  () => import(/* webpackChunkName: "CreateForms" */ "@/pages/CreateForms")
+);
+const MyForms = lazy(
+  () => import(/* webpackChunkName: "MyForms" */ "@/pages/MyForms")
+);
+const Analytics = lazy(
+  () => import(/* webpackChunkName: "Analytics" */ "@/pages/Analytics")
+);
+const KnowledgeBase = lazy(
+  () => import(/* webpackChunkName: "KnowledgeBase" */ "@/pages/KnowledgeBase")
+);
+const HelpAndSupport = lazy(
+  () => import(/* webpackChunkName: "HelpSupport" */ "@/pages/HelpAndSupport")
+);
+const MyProfile = lazy(
+  () => import(/* webpackChunkName: "MyProfile" */ "@/pages/MyProfile")
+);
+const FormView = lazy(
+  () => import(/* webpackChunkName: "FormView" */ "@/pages/FormView")
+);
 
 type CustomRouteObject = RouteObject & {
   menu?: {
@@ -18,14 +34,21 @@ type CustomRouteObject = RouteObject & {
 
 export const routes: CustomRouteObject[] = [
   {
-    index: true,
-    path: "/",
-    menu: { label: "Create Forms", icon: "" },
+    path: "/create-forms",
     Component: CreateForms,
   },
   {
+    path: "/forms/:id",
+    Component: FormView,
+  },
+  {
+    path: "/profile",
+    Component: MyProfile,
+  },
+  {
+    index: true,
     menu: { label: "My Forms", icon: "" },
-    path: "/my-forms",
+    path: "/",
     Component: MyForms,
   },
   {
