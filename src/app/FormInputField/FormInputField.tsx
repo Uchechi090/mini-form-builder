@@ -1,16 +1,16 @@
 import { Trash2 } from "lucide-react";
 
 import { Label } from "@/components/ui/label";
-import { DateInput } from "./form-inputs/DateInput";
-import { FileInput } from "./form-inputs/FileInput";
-import { SwitchInput } from "./form-inputs/SwitchInput";
-import ButtonInput from "./form-inputs/ButtonInput";
-import TextareaInput from "./form-inputs/TextareaInput";
-import RadioInput from "./form-inputs/RadioInput";
-import CheckboxInput from "./form-inputs/CheckboxInput";
-import SelectInput from "./form-inputs/SelectInput";
-import TextInput from "./form-inputs/TextInput";
-import TextInputUnderlined from "./form-inputs/TextInputUnderlined";
+import { DateInput } from "../form-inputs/DateInput";
+import { FileInput } from "../form-inputs/FileInput";
+import { SwitchInput } from "../form-inputs/SwitchInput";
+import ButtonInput from "../form-inputs/ButtonInput";
+import TextareaInput from "../form-inputs/TextareaInput";
+import RadioInput from "../form-inputs/RadioInput";
+import CheckboxInput from "../form-inputs/CheckboxInput";
+import SelectInput from "../form-inputs/SelectInput";
+import TextInput from "../form-inputs/TextInput";
+import TextInputUnderlined from "../form-inputs/TextInputUnderlined";
 
 type FormInputFieldProps = {
   inputField: {

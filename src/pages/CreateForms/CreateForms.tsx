@@ -1,6 +1,6 @@
 import { useState, useCallback } from "react";
 
-import FormInputField from "../app/FormInputField";
+import FormInputField from "@/app/FormInputField/FormInputField";
 import BreadcrumbNavigation from "@/app/BreadcrumbNavigation";
 import AddInputFieldLabel from "@/app/AddInputFieldLabel";
 import AddField from "@/app/AddField";
@@ -127,7 +127,7 @@ const CreateForms = () => {
           </div>
           <Button
             onClick={handlePublishForm}
-            className="ml-126 bg-sky-600 cursor-pointer"
+            className="ml-57 bg-sky-600 cursor-pointer"
           >
             Publish Form
           </Button>
@@ -136,13 +136,11 @@ const CreateForms = () => {
         <div className="flex justify-left gap-6">
           <Card className="w-[560px] p-6">
             {inputFields.map((inputField) => (
-              <>
                 <FormInputField
                   key={inputField.id}
                   inputField={inputField}
                   deleteInputField={deleteInputField}
                 />
-              </>
             ))}
             <br />
             <AddField

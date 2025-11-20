@@ -3,7 +3,7 @@ import type { RouteObject } from "react-router-dom";
 import type { LazyExoticComponent, ComponentType } from "react";
 
 const CreateForms = lazy(
-  () => import(/* webpackChunkName: "CreateForms" */ "@/pages/CreateForms")
+  () => import(/* webpackChunkName: "CreateForms" */ "@/pages/CreateForms/CreateForms")
 );
 const MyForms = lazy(
   () => import(/* webpackChunkName: "MyForms" */ "@/pages/MyForms")
